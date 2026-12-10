@@ -2,7 +2,7 @@
 
 Switch Windows power plans from the notification area. Set up a one-click cycle for working at your desk, going mobile, or saving battery. Edit what each plan does on AC and battery, or keep the PC awake for a task **without switching plans**.
 
-**[Download 2.1.0 for Windows (.zip)](https://github.com/HectorPalomeque/Windows_PowerPlanSwitcher_TrayApp/releases/download/v2.1.0/SwitchPowerPlan-2.1.0-Windows.zip)** · [What's new](RELEASE-NOTES.md) · [MIT license](LICENSE)
+**[Download 2.1.1 for Windows (.zip)](https://github.com/HectorPalomeque/Windows_PowerPlanSwitcher_TrayApp/releases/download/v2.1.0/SwitchPowerPlan-2.1.0-Windows.zip)** · [What's new](RELEASE-NOTES.md) · [MIT license](LICENSE)
 
 ## Get started
 
@@ -74,5 +74,5 @@ To run the automated checks, use `"Switch Power Plan.exe" /self-test` in Command
 The download contains the portable executable, a quick-start note, and the license. SHA-256 of the ZIP:
 
 ```text
-ea01a86cad701f1c51f6e48da782a38ccc77567205633b61486f690ea14f94f1
+612bec67f63685861d75fd5d89d196c15632c3a6772c15c157298407ffda6ce7
 ```
