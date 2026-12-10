@@ -12,7 +12,6 @@ if exist "%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" (
 
 if "%CSC_EXE%"=="" (
     echo ERROR: Could not find .NET Framework csc.exe.
-    pause
     exit /b 1
 )
 
@@ -25,18 +24,17 @@ for %%F in (
   Moon_Dark.ico Moon_Light.ico
   BalancedPower_Dark.ico BalancedPower_Light.ico
   SaveEnergy_Dark.ico SaveEnergy_Light.ico
+  tv_Dark.ico tv_Light.ico
 ) do (
   if not exist "%SCRIPT_DIR%%%F" (
     echo ERROR: %%F was not found in the build folder.
     echo Please place all existing SwitchPowerTray icons in this folder.
-    pause
     exit /b 1
   )
 )
 
 if not exist "%SCRIPT_DIR%SwitchPowerTray.manifest" (
     echo ERROR: SwitchPowerTray.manifest was not found.
-    pause
     exit /b 1
 )
 
@@ -44,7 +42,7 @@ if not exist "%SCRIPT_DIR%SwitchPowerTray.manifest" (
   /nologo /target:winexe /platform:anycpu /unsafe ^
   /win32icon:"%SCRIPT_DIR%appicon.ico" ^
   /win32manifest:"%SCRIPT_DIR%SwitchPowerTray.manifest" ^
-  /out:"%SCRIPT_DIR%SwitchPowerTray.exe" ^
+  /out:"%SCRIPT_DIR%Switch Power Plan.exe" ^
   /r:System.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll ^
   /r:System.Security.dll /r:System.Xml.dll ^
   /resource:"%SCRIPT_DIR%Desktop_Dark.ico","Icon.Desktop.Dark.ico" ^
@@ -61,18 +59,18 @@ if not exist "%SCRIPT_DIR%SwitchPowerTray.manifest" (
   /resource:"%SCRIPT_DIR%BalancedPower_Light.ico","Icon.Balanced.Light.ico" ^
   /resource:"%SCRIPT_DIR%SaveEnergy_Dark.ico","Icon.EnergySave.Dark.ico" ^
   /resource:"%SCRIPT_DIR%SaveEnergy_Light.ico","Icon.EnergySave.Light.ico" ^
-  "%SCRIPT_DIR%SwitchPowerTray.cs"
+  /resource:"%SCRIPT_DIR%tv_Dark.ico","Icon.TV.Dark.ico" ^
+  /resource:"%SCRIPT_DIR%tv_Light.ico","Icon.TV.Light.ico" ^
+  "%SCRIPT_DIR%SwitchPowerTray.cs" "%SCRIPT_DIR%SwitchPowerTray.Review.cs" "%SCRIPT_DIR%SwitchPowerTray.Wizard.cs" "%SCRIPT_DIR%SwitchPowerTray.Editor.cs" "%SCRIPT_DIR%SwitchPowerTray.Icons.cs" "%SCRIPT_DIR%SwitchPowerTray.PowerWindow.cs" "%SCRIPT_DIR%SwitchPowerTray.Shortcuts.cs" "%SCRIPT_DIR%SwitchPowerTray.Startup.cs" "%SCRIPT_DIR%SwitchPowerTray.Version.cs"
 
 if errorlevel 1 (
     echo.
     echo Build FAILED.
-    pause
     exit /b 1
 )
 
 echo.
 echo Build SUCCEEDED:
-echo %SCRIPT_DIR%SwitchPowerTray.exe
+echo %SCRIPT_DIR%Switch Power Plan.exe
 echo.
-pause
-endlocal
+endlocal & exit /b 0
