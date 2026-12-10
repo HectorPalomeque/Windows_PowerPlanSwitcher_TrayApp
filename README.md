@@ -13,6 +13,22 @@ Switch Windows power plans from the notification area. Set up a one-click cycle 
 
 **Upgrading?** Exit the old app from the tray, back up its executable, and replace the file in the same folder using the same filename. This keeps the existing shortcut and startup path valid. Preferences are separate from the executable.
 
+## Use it from the system tray
+
+Look for the icon next to the clock, or click **^** to find it under hidden icons. The icon represents the **active plan**: Balanced shows a dial, Desktop Docking Station shows a monitor, and Always On shows a bolt. Hover over it to read the plan name.
+
+| Balanced in the Windows tray | Desktop Docking Station in the Windows tray |
+| --- | --- |
+| ![Balanced dial icon highlighted next to the clock, with the Balanced tooltip](screenshots/23-balanced-tray.png) | ![Desktop monitor icon highlighted next to the clock, with the Desktop Docking Station tooltip](screenshots/22-desktop-docking-station-tray.png) |
+
+**Left-click** to cycle through your chosen plans. **Right-click** to open the menu, then use **Switch to…** to pick one directly. When a temporary keep-awake session is running, the tray uses a green bolt and the right-click menu shows that the session is active.
+
+| Right-click menu | During a keep-awake session |
+| --- | --- |
+| ![Tray menu showing Balanced, Settings, Switch to, Keep awake temporarily, and Exit](screenshots/v2.1.0/tray-context-menu.png) | ![Tray menu showing Balanced is still the active plan and the keep-awake session is checked](screenshots/v2.1.0/tray-keep-awake-menu.png) |
+
+![Built-in tray icons for Desktop Docking Station, Laptop On The Go, Always On, Night, Balanced, Energy Saving, TV / Beamer, and an active keep-awake session, shown on dark and light backgrounds](screenshots/v2.1.0/tray-plan-icons.png)
+
 ## Arrange your plans and icons
 
 Open **Settings → Plan cycle and shortcuts → Edit plans, order and icons…** to assign plans, add custom slots, and choose what the left-click cycle includes. **Move up/down** changes the left-click order only: **Switch to…** stays in slot order.
